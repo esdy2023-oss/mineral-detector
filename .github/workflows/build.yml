@@ -18,17 +18,15 @@ jobs:
           targets: aarch64-linux-android
 
       - name: Install cargo-sunrise-mod
-        run: cargo install --git https://github.com/sunrise-org/sunrise cargo-sunrise-mod
+        run: cargo install --git https://github.com cargo-sunrise-mod
 
       - name: Build native mod
-        run: cargo sunrise-mod build --release --target aarch64-linux-android
+        run: cargo sunrise-mod build -v
 
       - name: Upload built mod
         uses: actions/upload-artifact@v4
         with:
           name: mineral-detector-android
-          path: |
-            target/**/*.hnmod
-            target/**/*.smod
-            
+          path: target/sunrise-mod/*.smod
+          
             
