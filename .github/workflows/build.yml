@@ -17,8 +17,19 @@ jobs:
         with:
           targets: aarch64-linux-android
 
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-cargo-sunrise-${{ hashFiles('**/Cargo.toml') }}
+
       - name: Install cargo-sunrise-mod
-        run: cargo install --git "${GITHUB_SERVER_URL}/sunrise-org/sunrise" cargo-sunrise-mod
+        run: which cargo-sunrise-mod || cargo install --git "${GITHUB_SERVER_URL}/sunrise-org/sunrise" cargo-sunrise-mod
 
       - name: Build native mod
         run: cargo sunrise-mod build -v
