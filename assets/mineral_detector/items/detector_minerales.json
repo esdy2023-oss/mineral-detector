@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mineral_detector:item/detector_minerales"
+  }
+}
