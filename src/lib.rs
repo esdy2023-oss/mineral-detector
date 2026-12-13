@@ -26,18 +26,17 @@ impl Hooks for Detector {
         let _ = self.ores.set(keys);
     }
 
-    // ADAPT 1: nombre, firma y tipo de retorno del hook de clic derecho con item.
     fn right_click_item(
         &self,
         host: HostSide<'_>,
         event: &mut RightClickItemEvent<'_>,
-    ) -> Option<InteractionResult> {
+    ) -> Flow {
         // El escaneo es del servidor; el cliente no predice nada.
         if let HostSide::Server(host) = host {
             if glue::event_holds_detector(host, event) {
                 glue::use_detector(self, host);
             }
         }
-        None
+        Flow::Continue
     }
 }
