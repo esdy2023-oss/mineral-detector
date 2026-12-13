@@ -18,7 +18,7 @@ jobs:
           targets: aarch64-linux-android
 
       - name: Install cargo-sunrise-mod
-        run: cargo install --git https://github.com cargo-sunrise-mod
+        run: cargo install --git https://github.com/sunrise-org/sunrise cargo-sunrise-mod
 
       - name: Build native mod
         run: cargo sunrise-mod build --release --target aarch64-linux-android
