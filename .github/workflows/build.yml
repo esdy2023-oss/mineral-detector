@@ -28,5 +28,3 @@ jobs:
         with:
           name: mineral-detector-android
           path: target/sunrise-mod/*.smod
-          
-            
